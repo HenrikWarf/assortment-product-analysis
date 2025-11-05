@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assortment Gap Analysis - Home</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        body {
+            padding-top: 0;
+            background: #ffffff;
+        }
+        
+        .hero-section {
+            background: #ffffff;
+            border-bottom: 1px solid #e8eaed;
+            padding: 80px 24px 64px 24px;
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .hero-section h1 {
+            font-size: 42px;
+            font-weight: 300;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            color: #202124;
+        }
+        
+        .hero-section p {
+            font-size: 18px;
+            color: #5f6368;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        .features-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 80px 24px;
+        }
+        
+        .features-section h2 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 48px;
+            letter-spacing: -0.3px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+        
+        .feature-card {
+            background: #fafafa;
+            border-radius: 4px;
+            padding: 40px 32px;
+            border: 1px solid #e8eaed;
+            transition: all 0.2s ease;
+            text-align: left;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-card:hover {
+            background: #ffffff;
+            border-color: #dadce0;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        }
+        
+        .feature-number {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 48px;
+            font-weight: 200;
+            color: #e8eaed;
+            line-height: 1;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 12px;
+            letter-spacing: -0.2px;
+        }
+        
+        .feature-card p {
+            font-size: 15px;
+            color: #5f6368;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            flex-grow: 1;
+        }
+        
+        .feature-card .btn-primary {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #202124;
+            color: white;
+            text-decoration: none;
+            border-radius: 2px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+            letter-spacing: 0.3px;
+        }
+        
+        .feature-card .btn-primary:hover {
+            background: #000000;
+        }
+        
+        .about-section {
+            max-width: 800px;
+            margin: 0 auto 80px auto;
+            padding: 0 24px;
+        }
+        
+        .about-section h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 32px;
+            text-align: center;
+            letter-spacing: -0.3px;
+        }
+        
+        .about-section p {
+            font-size: 15px;
+            color: #5f6368;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 40px;
+        }
+        
+        .tech-badge {
+            padding: 8px 16px;
+            background: transparent;
+            color: #5f6368;
+            border: 1px solid #dadce0;
+            border-radius: 2px;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            background: transparent;
+            color: #80868b;
+            font-size: 13px;
+            border-top: 1px solid #e8eaed;
+            margin-top: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 36px;
+            }
+            
+            .hero-section p {
+                font-size: 18px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>Assortment Gap Analysis</h1>
+        <p>AI-powered fashion product comparison and gap detection using advanced image analysis and semantic search</p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2>What You Can Do</h2>
+        
+        <div class="feature-grid">
+            <!-- Search Feature -->
+            <div class="feature-card">
+                <span class="feature-number">01</span>
+                <h3>Natural Language Search</h3>
+                <p>Use natural language to find similar products in your catalog. Simply describe what you're looking for and let AI find the best matches.</p>
+                <a href="search.html" class="btn-primary">Search Products</a>
+            </div>
+            
+            <!-- Gap Analysis Feature -->
+            <div class="feature-card">
+                <span class="feature-number">02</span>
+                <h3>Gap Analysis</h3>
+                <p>Upload a product image to analyze gaps in your assortment. Get detailed insights on which attributes are missing, rare, or well-represented in your catalog.</p>
+                <a href="gap-analysis.html" class="btn-primary">Start Analysis</a>
+            </div>
+            
+            <!-- Insights Feature -->
+            <div class="feature-card">
+                <span class="feature-number">03</span>
+                <h3>Product Intelligence</h3>
+                <p>Get actionable recommendations based on semantic similarity and attribute coverage. Understand concentration vs dispersion of product attributes.</p>
+                <a href="info.html" class="btn-primary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <h2>How It Works</h2>
+        <p>
+            Our Assortment Gap Analysis tool leverages cutting-edge AI technology to help fashion retailers understand their product catalog. By combining image analysis with semantic search, we provide deep insights into your assortment's strengths and opportunities.
+        </p>
+        <p>
+            <strong>Image Analysis:</strong> Upload product images and our AI extracts detailed taxonomy attributes including garment type, style, fit, materials, colors, and more.
+        </p>
+        <p>
+            <strong>Semantic Search:</strong> Every product is converted into a high-dimensional embedding vector, enabling intelligent similarity search based on meaning, not just keywords.
+        </p>
+        <p>
+            <strong>Gap Detection:</strong> Compare uploaded products against your existing assortment to identify gaps, measure coverage, and get actionable recommendations.
+        </p>
+        
+        <div class="tech-stack">
+            <span class="tech-badge">Google Vertex AI</span>
+            <span class="tech-badge">Gemini 2.5 Flash</span>
+            <span class="tech-badge">BigQuery</span>
+            <span class="tech-badge">Text Embeddings</span>
+            <span class="tech-badge">Python Flask</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>Powered by Google Cloud Vertex AI & Gemini | © 2025 Assortment Gap Analysis</p>
+    </footer>
+
+    <script src="js/shared.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

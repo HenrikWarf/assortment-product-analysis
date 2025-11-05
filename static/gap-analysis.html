@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gap Analysis - Assortment Gap Analysis</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Assortment Gap Analysis</h1>
+            <p class="subtitle">AI-powered fashion product comparison and gap detection</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-card">
+                    <h2>Upload Product Image</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <div class="upload-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Click to upload or drag and drop</p>
+                            <p class="upload-hint">JPG, PNG, WEBP (Max 10MB)</p>
+                        </div>
+                    </div>
+                    <button id="analyzeBtn" class="btn-primary" disabled>Analyze Product</button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Analyzing image with Gemini AI...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <!-- Uploaded Image & Taxonomy -->
+                <div class="result-card">
+                    <h2>Uploaded Product Analysis</h2>
+                    <div class="uploaded-content">
+                        <div class="uploaded-image">
+                            <img id="uploadedImg" src="" alt="Uploaded product">
+                        </div>
+                        <div class="taxonomy-display">
+                            <h3>Extracted Taxonomy</h3>
+                            <div id="taxonomyList" class="taxonomy-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similar Products (MOVED UP) -->
+                <div class="result-card">
+                    <h2>Similar Products in Assortment</h2>
+                    <p class="section-subtitle">Top <span id="similarCount">0</span> most similar products based on semantic similarity</p>
+                    <div id="similarProducts" class="product-grid"></div>
+                </div>
+
+                <!-- Gap Analysis (MOVED DOWN + Enhanced) -->
+                <div class="result-card gap-analysis-card">
+                    <h2>Gap Analysis & Insights</h2>
+                    
+                <!-- Coverage Score - New Design (No Circle) -->
+                <div class="coverage-section-new">
+                    <div class="coverage-metric-box">
+                        <div class="metric-label">Average Attribute Representation</div>
+                        <div class="metric-value-large" id="coverageScore">0%</div>
+                        <div class="metric-subtitle" id="scoreDescription"></div>
+                    </div>
+                </div>
+
+                <!-- Best Match Product (NEW) -->
+                <div id="bestMatchSection" class="best-match-section hidden">
+                    <h3>Best Matching Product</h3>
+                    <div class="best-match-content">
+                        <div class="best-match-image-container">
+                            <img id="bestMatchImage" class="best-match-image" src="" alt="Best match">
+                        </div>
+                        <div class="best-match-info">
+                            <div class="best-match-product-id" id="bestMatchProductId"></div>
+                            <div class="best-match-stats">
+                                <div class="best-match-stat">
+                                    <div class="stat-label">Attribute Coverage</div>
+                                    <div class="stat-value" id="bestMatchCoverage">0%</div>
+                                </div>
+                                <div class="best-match-stat">
+                                    <div class="stat-label">Matched Attributes</div>
+                                    <div class="stat-value" id="bestMatchCount">0/0</div>
+                                </div>
+                            </div>
+                            <div class="best-match-concentration" id="bestMatchConcentration"></div>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Insights & Recommendations (NEW) -->
+                    <div class="insights-section">
+                        <h3>Insights & Recommendations</h3>
+                        <div id="insightsContent" class="insights-content"></div>
+                    </div>
+
+                <!-- Gap Details -->
+                <div class="gap-details-grid">
+                    <div class="gap-section missing-section">
+                        <h3>Critical & Very Rare Gaps</h3>
+                        <p class="gap-section-subtitle">Attributes with 0-5% representation in your assortment</p>
+                        <div id="missingAttributes" class="attribute-list">
+                            <p class="empty-state">All attributes are covered!</p>
+                        </div>
+                    </div>
+
+                    <div class="gap-section rare-section">
+                        <h3>Underrepresented Attributes</h3>
+                        <p class="gap-section-subtitle">Found in 5-20% of similar products - expansion opportunity</p>
+                        <div id="rareAttributes" class="attribute-list">
+                            <p class="empty-state">No underrepresented attributes found</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Google Cloud Vertex AI & Gemini</p>
+        </footer>
+    </div>
+
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modalProductId"></h2>
+            <span id="modalSimilarityBadge" class="similarity-badge"></span>
+            <div class="modal-body">
+                <div>
+                    <img id="modalProductImage" class="modal-image" src="" alt="Product">
+                </div>
+                <div class="modal-taxonomy">
+                    <h3>Product Taxonomy</h3>
+                    <div id="modalTaxonomyList" class="modal-taxonomy-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/shared.js"></script>
+    <script src="js/gap-analysis.js"></script>
+</body>
+</html>
+

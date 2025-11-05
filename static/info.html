@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information - Assortment Gap Analysis</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        header {
+            text-align: left;
+            color: #202124;
+            padding: 48px 0 32px 0;
+            border-bottom: 1px solid #e8eaed;
+            margin-bottom: 32px;
+        }
+        
+        header h1 {
+            font-size: 32px;
+            margin: 0 0 8px 0;
+            font-weight: 400;
+            color: #202124;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: #5f6368;
+            margin: 0;
+            font-weight: 400;
+        }
+        
+        .content-section {
+            max-width: 900px;
+            margin: 0 auto 64px auto;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 8px;
+            padding: 32px;
+            border: 1px solid #e8eaed;
+            margin-bottom: 24px;
+        }
+        
+        .info-card h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+        
+        .info-card h3 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #202124;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .info-card p {
+            font-size: 15px;
+            color: #5f6368;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 16px;
+        }
+        
+        .info-card ul li {
+            font-size: 15px;
+            color: #5f6368;
+            line-height: 1.8;
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        
+        .info-card ul li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #202124;
+            font-weight: normal;
+            font-size: 20px;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        
+        .feature-item {
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 4px;
+            border: 1px solid #e8eaed;
+        }
+        
+        .feature-item h4 {
+            font-size: 15px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 8px;
+        }
+        
+        .feature-item p {
+            font-size: 14px;
+            color: #5f6368;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            background: transparent;
+            color: #80868b;
+            font-size: 13px;
+            border-top: 1px solid #e8eaed;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Information</h1>
+            <p class="subtitle">Learn more about the Assortment Gap Analysis tool</p>
+        </header>
+
+        <main class="content-section">
+            <!-- About Section -->
+            <div class="info-card">
+                <h2>About This Tool</h2>
+                <p>
+                    The Assortment Gap Analysis tool is an AI-powered solution designed to help fashion retailers understand and optimize their product catalogs. By leveraging cutting-edge machine learning technologies from Google Cloud, we provide deep insights into your assortment's strengths and opportunities.
+                </p>
+                <p>
+                    Our tool combines image analysis, semantic search, and intelligent gap detection to give you actionable recommendations for expanding your product offerings.
+                </p>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="info-card">
+                <h2>How It Works</h2>
+                
+                <h3>1. Image Analysis & Taxonomy Extraction</h3>
+                <p>
+                    Upload a product image, and our AI powered by Gemini 2.5 Flash extracts detailed taxonomy attributes including:
+                </p>
+                <ul>
+                    <li>Garment types (upper body, lower body, full body, shoes)</li>
+                    <li>Style, fit, and shape characteristics</li>
+                    <li>Length and sleeve specifications</li>
+                    <li>Closure types, collar and neckline styles</li>
+                    <li>Material composition (jersey, knitted, woven, leather)</li>
+                    <li>Color and pattern details</li>
+                </ul>
+                
+                <h3>2. Semantic Embedding</h3>
+                <p>
+                    Each product is converted into a high-dimensional embedding vector using Google's text-embedding-004 model. This allows for intelligent similarity search based on meaning and context, not just exact keyword matching.
+                </p>
+                
+                <h3>3. Gap Detection & Analysis</h3>
+                <p>
+                    We compare uploaded products against your existing assortment to identify:
+                </p>
+                <ul>
+                    <li><strong>Critical Gaps:</strong> Attributes not found in any product (0% representation)</li>
+                    <li><strong>Very Rare:</strong> Attributes in less than 5% of products</li>
+                    <li><strong>Underrepresented:</strong> Attributes found in 5-20% of products</li>
+                    <li><strong>Well Represented:</strong> Attributes with 50%+ coverage</li>
+                </ul>
+                
+                <h3>4. Concentration Analysis</h3>
+                <p>
+                    We determine if coverage is <strong>concentrated</strong> (one product has most attributes - low risk expansion) or <strong>dispersed</strong> (attributes scattered - new product category).
+                </p>
+            </div>
+
+            <!-- Features Section -->
+            <div class="info-card">
+                <h2>Key Features</h2>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <h4>Gap Analysis</h4>
+                        <p>Upload product images to analyze gaps and get detailed coverage insights</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4>Natural Language Search</h4>
+                        <p>Search your catalog using natural language descriptions</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4>AI-Powered Insights</h4>
+                        <p>Get actionable recommendations based on semantic similarity</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4>Concentration Metrics</h4>
+                        <p>Understand if gaps are concentrated or dispersed</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4>Visual Product Browser</h4>
+                        <p>Browse similar products with images and detailed taxonomy</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4>Fast Processing</h4>
+                        <p>Real-time analysis powered by Google Cloud infrastructure</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack Section -->
+            <div class="info-card">
+                <h2>Technology Stack</h2>
+                <p>
+                    This tool is built on cutting-edge AI and cloud technologies:
+                </p>
+                <ul>
+                    <li><strong>Google Vertex AI:</strong> Platform for deploying and managing ML models</li>
+                    <li><strong>Gemini 2.5 Flash:</strong> Advanced vision model for image analysis and taxonomy extraction</li>
+                    <li><strong>Text Embedding API:</strong> Converts product descriptions to high-dimensional vectors</li>
+                    <li><strong>BigQuery:</strong> Scalable data warehouse for storing and querying product catalogs</li>
+                    <li><strong>Python Flask:</strong> Backend API framework</li>
+                    <li><strong>Modern JavaScript:</strong> Interactive frontend with responsive design</li>
+                </ul>
+            </div>
+
+            <!-- Future Enhancements Section -->
+            <div class="info-card">
+                <h2>Future Enhancements</h2>
+                <p>
+                    We're continuously improving the tool with planned features including:
+                </p>
+                <ul>
+                    <li>Bulk image upload and batch processing</li>
+                    <li>Custom taxonomy configuration</li>
+                    <li>Historical trend analysis</li>
+                    <li>Competitive assortment comparison</li>
+                    <li>Export and reporting capabilities</li>
+                    <li>API access for integration with existing systems</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Google Cloud Vertex AI & Gemini | © 2025 Assortment Gap Analysis</p>
+        </footer>
+    </div>
+
+    <script src="js/shared.js"></script>
+    <script src="js/info.js"></script>
+</body>
+</html>
+

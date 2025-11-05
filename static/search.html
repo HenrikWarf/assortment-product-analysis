@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Products - Assortment Gap Analysis</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Product Search</h1>
+            <p class="subtitle">Use natural language to find similar products in your catalog</p>
+        </header>
+
+        <main>
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-card">
+                    <h2>Search Products</h2>
+                    <p class="search-description">Describe the product you're looking for using natural language. Our AI will find the most similar products in your assortment.</p>
+                    
+                    <div class="search-input-container">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder="e.g., red summer dress with short sleeves..."
+                            autocomplete="off"
+                        >
+                        <button id="searchBtn" class="btn-primary search-btn">Search</button>
+                    </div>
+                    
+                    <div class="search-examples">
+                        <p class="examples-label">Try these examples:</p>
+                        <button class="example-btn" data-query="dark blue slim fit jeans">Dark blue slim fit jeans</button>
+                        <button class="example-btn" data-query="brown leather trousers with high waist">Brown leather trousers with high waist</button>
+                        <button class="example-btn" data-query="summer dress with floral pattern">Summer dress with floral pattern</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Searching products...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="result-card">
+                    <h2>Search Results</h2>
+                    <p class="section-subtitle">Found <span id="resultCount">0</span> similar products</p>
+                    <div id="searchResults" class="product-grid"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Google Cloud Vertex AI & Gemini</p>
+        </footer>
+    </div>
+
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modalProductId"></h2>
+            <span id="modalSimilarityBadge" class="similarity-badge"></span>
+            <div class="modal-body">
+                <div>
+                    <img id="modalProductImage" class="modal-image" src="" alt="Product">
+                </div>
+                <div class="modal-taxonomy">
+                    <h3>Product Taxonomy</h3>
+                    <div id="modalTaxonomyList" class="modal-taxonomy-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/shared.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>
+

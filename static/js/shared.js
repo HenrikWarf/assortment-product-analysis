@@ -1,7 +1,8 @@
 // Shared utilities and components across all pages
 
 // API Configuration
-const API_BASE_URL = 'http://localhost:5000';
+// API Configuration
+const API_BASE_URL = ''; // Use relative path to support any port/deployment
 
 // Initialize navigation on page load
 document.addEventListener('DOMContentLoaded', () => {
@@ -32,14 +33,14 @@ function initNavigation() {
         </nav>
         <div id="sidebarOverlay" class="sidebar-overlay"></div>
     `;
-    
+
     document.body.insertAdjacentHTML('afterbegin', navHTML);
-    
+
     // Event listeners
     document.getElementById('hamburgerBtn').addEventListener('click', openSidebar);
     document.getElementById('closeSidebarBtn').addEventListener('click', closeSidebar);
     document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
-    
+
     // Close sidebar when clicking a link
     document.querySelectorAll('.sidebar-menu a').forEach(link => {
         link.addEventListener('click', closeSidebar);
@@ -61,7 +62,7 @@ function closeSidebar() {
 function highlightCurrentPage() {
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     const links = document.querySelectorAll('.sidebar-menu a');
-    
+
     links.forEach(link => {
         const linkPage = link.getAttribute('data-page');
         if (linkPage === currentPage) {
@@ -75,19 +76,19 @@ function initModal() {
     // Modal HTML is in each page, but we initialize the close functionality here
     const modal = document.getElementById('productModal');
     if (!modal) return;
-    
+
     const closeBtn = modal.querySelector('.modal-close');
-    
+
     if (closeBtn) {
         closeBtn.addEventListener('click', closeProductModal);
     }
-    
+
     window.addEventListener('click', (e) => {
         if (e.target === modal) {
             closeProductModal();
         }
     });
-    
+
     // ESC key to close
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -99,15 +100,15 @@ function initModal() {
 function showProductModal(product) {
     const modal = document.getElementById('productModal');
     if (!modal) return;
-    
+
     const modalProductId = document.getElementById('modalProductId');
     const modalSimilarityBadge = document.getElementById('modalSimilarityBadge');
     const modalProductImage = document.getElementById('modalProductImage');
     const modalTaxonomyList = document.getElementById('modalTaxonomyList');
-    
+
     // Set product ID
     modalProductId.textContent = product.product_id;
-    
+
     // Set similarity/match score if available
     if (product.similarity_score !== undefined) {
         const scorePercent = Math.round(product.similarity_score * 100);
@@ -119,13 +120,13 @@ function showProductModal(product) {
     } else {
         modalSimilarityBadge.style.display = 'none';
     }
-    
+
     // Set image
     modalProductImage.src = product.image_url || product.gcs_uri;
-    modalProductImage.onerror = function() {
+    modalProductImage.onerror = function () {
         this.src = 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect fill=%22%23e8eaed%22 width=%22400%22 height=%22400%22/><text x=%2250%%22 y=%2250%%22 font-family=%22Arial%22 font-size=%2216%22 fill=%22%235f6368%22 text-anchor=%22middle%22 dy=%22.3em%22>No Image Available</text></svg>';
     };
-    
+
     // Set taxonomy
     modalTaxonomyList.innerHTML = '';
     const taxonomyEntries = Object.entries(product.taxonomy || {})
@@ -135,7 +136,7 @@ function showProductModal(product) {
             const label = key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
             return { label, value };
         });
-    
+
     if (taxonomyEntries.length === 0) {
         modalTaxonomyList.innerHTML = '<p class="empty-state">No taxonomy data available</p>';
     } else {
@@ -149,7 +150,7 @@ function showProductModal(product) {
             modalTaxonomyList.appendChild(item);
         });
     }
-    
+
     // Show modal
     modal.style.display = 'block';
     document.body.style.overflow = 'hidden';
@@ -176,7 +177,7 @@ function convertGcsUriToUrl(gcsUri) {
 function createProductCard(product) {
     const card = document.createElement('div');
     card.className = 'product-card';
-    
+
     // Get tags for display
     const tags = [];
     if (product.taxonomy) {
@@ -186,7 +187,7 @@ function createProductCard(product) {
         if (product.taxonomy.colour) tags.push(product.taxonomy.colour);
     }
     const tagsHtml = tags.slice(0, 3).map(tag => `<span class="product-tag">${tag}</span>`).join('');
-    
+
     // Similarity score badge
     let scoreHtml = '';
     if (product.similarity_score !== undefined) {
@@ -195,7 +196,7 @@ function createProductCard(product) {
     } else if (product.match_percentage !== undefined) {
         scoreHtml = `<div class="similarity-badge">${product.match_percentage}% Match</div>`;
     }
-    
+
     card.innerHTML = `
         <img class="product-image" src="${product.image_url || product.gcs_uri}" alt="${product.product_id}" 
              onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect fill=%22%23e8eaed%22 width=%22200%22 height=%22200%22/><text x=%2250%%22 y=%2250%%22 font-family=%22Arial%22 font-size=%2214%22 fill=%22%235f6368%22 text-anchor=%22middle%22 dy=%22.3em%22>No Image</text></svg>'">
@@ -205,9 +206,9 @@ function createProductCard(product) {
             <div class="product-tags">${tagsHtml}</div>
         </div>
     `;
-    
+
     card.addEventListener('click', () => showProductModal(product));
-    
+
     return card;
 }
 
@@ -215,14 +216,14 @@ function createProductCard(product) {
 function displayProductGrid(products, containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
-    
+
     container.innerHTML = '';
-    
+
     if (!products || products.length === 0) {
         container.innerHTML = '<p class="empty-state">No products found</p>';
         return;
     }
-    
+
     products.forEach(product => {
         const card = createProductCard(product);
         container.appendChild(card);
